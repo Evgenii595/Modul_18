@@ -1,0 +1,35 @@
+{% extends 'flatpages/default.html' %}
+{% load censor %}
+
+{% block title %}{{ post.title|censor }}{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Заголовок новости -->
+            <h1 class="mb-3">{{ post.title|censor }}</h1>
+            
+            <!-- Дата публикации -->
+            <p class="text-muted mb-4">
+                <strong>Дата публикации:</strong> {{ post.created_at|date:"d.m.Y" }}
+            </p>
+            
+            <!-- Полный текст статьи -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Текст статьи</h5>
+                    <p class="card-text">{{ post.text|censor }}</p>
+                </div>
+            </div>
+            
+            <!-- Навигация -->
+            <div class="text-center mt-4">
+                <a href="{% url 'posts_list' %}" class="btn btn-primary">
+                    ← Вернуться к списку новостей
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
